@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motion Tracker - AI Powered</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <h1>Motion Tracker <span>AI</span></h1>
+      <p>Real-time Hand, Motion & Object Tracking</p>
+    </header>
+
+    <main>
+      <div class="video-container">
+        <video id="webcam" autoplay playsinline></video>
+        <canvas id="output_canvas"></canvas>
+        <canvas id="drawing_canvas"></canvas>
+
+        <div id="loader" class="loader-overlay">
+          <div class="spinner"></div>
+          <p>Initializing AI Models...</p>
+        </div>
+
+        <div id="gesture-banner">Ready</div>
+        <div id="virtual-cursor"></div>
+      </div>
+
+      <div class="controls-panel">
+        <div id="object-panel" class="control-group">
+          <h3>Detected Objects</h3>
+          <div id="object-list" class="object-list">
+            <p class="empty-msg">No objects detected</p>
+          </div>
+        </div>
+
+        <div id="report-panel" class="control-group" style="display: none;">
+          <h3>Activity Report</h3>
+          <div id="motion-report" class="object-list">
+            <p class="empty-msg">No activity recorded</p>
+          </div>
+        </div>
+
+        <div id="draw-panel" class="control-group" style="display: none;">
+          <h3>Blackboard Tools</h3>
+          <div class="buttons">
+            <button id="btnClear" class="secondary">Clear Board</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>Tracking Modes</h3>
+          <div class="buttons">
+            <button id="toggleHands" class="active">Hands</button>
+            <button id="toggleDraw">Draw</button>
+            <button id="togglePose">Motion</button>
+            <button id="toggleObjects">Objects</button>
+          </div>
+        </div>
+
+        <div class="status-panel">
+          <div class="status-item">
+            <span class="label">Status:</span>
+            <span id="status-text" class="value">Ready</span>
+          </div>
+          <div class="status-item">
+            <span class="label">FPS:</span>
+            <span id="fps-text" class="value">0</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Built with MediaPipe & Vite</p>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
